@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SupplierController extends Controller
 {
@@ -18,7 +19,7 @@ class SupplierController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'         => 'required|string|max:255|unique:suppliers,name',
+            'name'         => ['required','string','max:255', Rule::unique('suppliers','name')->where(fn ($query) => $query->where('tenant_id', $request->user()->tenant_id))],
             'contact_name' => 'nullable|string|max:255',
             'email'        => 'nullable|email|max:255',
             'phone'        => 'nullable|string|max:50',
@@ -35,7 +36,7 @@ class SupplierController extends Controller
     public function update(Request $request, Supplier $supplier)
     {
         $data = $request->validate([
-            'name'         => 'required|string|max:255|unique:suppliers,name,' . $supplier->id,
+            'name'         => ['required','string','max:255', Rule::unique('suppliers','name')->ignore($supplier->id)->where(fn ($query) => $query->where('tenant_id', $request->user()->tenant_id))],
             'contact_name' => 'nullable|string|max:255',
             'email'        => 'nullable|email|max:255',
             'phone'        => 'nullable|string|max:50',

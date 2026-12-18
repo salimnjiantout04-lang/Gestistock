@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasTenant;
 
 class Location extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
         'warehouse_id',
@@ -15,6 +16,7 @@ class Location extends Model
         'code',
         'description',
         'active',
+        'tenant_id',
     ];
 
     protected $casts = [

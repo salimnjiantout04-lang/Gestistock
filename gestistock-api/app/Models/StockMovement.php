@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasTenant;
 
 class StockMovement extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
         'product_id',
@@ -20,6 +21,7 @@ class StockMovement extends Model
         'note',
         'quantity_before',
         'quantity_after',
+        'tenant_id',
     ];
 
     public function product()

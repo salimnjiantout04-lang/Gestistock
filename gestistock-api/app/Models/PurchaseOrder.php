@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasTenant;
 
 class PurchaseOrder extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
         'reference',
@@ -18,6 +19,7 @@ class PurchaseOrder extends Model
         'notes',
         'ordered_at',
         'received_at',
+        'tenant_id',
     ];
 
     protected $casts = [

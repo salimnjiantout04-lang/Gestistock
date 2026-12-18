@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasTenant;
 
 class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
         'name',
@@ -20,6 +21,7 @@ class Product extends Model
         'image',
         'category_id',
         'supplier_id',
+        'tenant_id',
     ];
 
     protected $appends = ['stock_status'];

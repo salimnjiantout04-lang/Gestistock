@@ -11,12 +11,17 @@ class UserController extends Controller
 {
     private function isLastAdmin(User $user): bool
     {
-        return $user->role === 'admin' && User::where('role', 'admin')->count() === 1;
+        return $user->role === 'admin'
+            && User::where('tenant_id', $user->tenant_id)->where('role', 'admin')->count() === 1;
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(User::orderBy('created_at', 'desc')->get());
+        return response()->json(
+            User::where('tenant_id', $request->user()->tenant_id)
+                ->orderBy('created_at', 'desc')
+                ->get()
+        );
     }
 
     public function store(Request $request)
@@ -33,6 +38,7 @@ class UserController extends Controller
             'email'    => $request->email,
             'password' => Hash::make($request->password),
             'role'     => $request->role,
+            'tenant_id' => $request->user()->tenant_id,
         ]);
 
         return response()->json($user, 201);
@@ -40,7 +46,7 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
-        $user = User::find($id);
+        $user = User::where('tenant_id', $request->user()->tenant_id)->find($id);
 
         if (!$user) {
             return response()->json([
@@ -67,7 +73,7 @@ class UserController extends Controller
 
     public function destroy(Request $request, $id)
     {
-        $user = User::find($id);
+        $user = User::where('tenant_id', $request->user()->tenant_id)->find($id);
 
         if (!$user) {
             return response()->json([

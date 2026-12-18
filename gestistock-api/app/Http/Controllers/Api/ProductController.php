@@ -8,6 +8,7 @@ use Cloudinary\Cloudinary;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
@@ -97,7 +98,7 @@ class ProductController extends Controller
     {
         $request->validate([
             'name'         => 'required|string|max:255',
-            'reference'    => 'required|string|unique:products',
+            'reference'    => ['required','string', Rule::unique('products','reference')->where(fn ($query) => $query->where('tenant_id', $request->user()->tenant_id))],
             'price'        => 'required|numeric|min:0',
             'quantity'     => 'required|integer|min:0',
             'quantity_min' => 'required|integer|min:0',
@@ -128,7 +129,7 @@ class ProductController extends Controller
     {
         $request->validate([
             'name'         => 'required|string|max:255',
-            'reference'    => 'required|string|unique:products,reference,' . $product->id,
+            'reference'    => ['required','string', Rule::unique('products','reference')->ignore($product->id)->where(fn ($query) => $query->where('tenant_id', $request->user()->tenant_id))],
             'price'        => 'required|numeric|min:0',
             'quantity'     => 'required|integer|min:0',
             'quantity_min' => 'required|integer|min:0',

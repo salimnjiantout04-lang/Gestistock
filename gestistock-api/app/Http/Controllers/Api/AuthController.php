@@ -53,6 +53,7 @@ class AuthController extends Controller
             'role'       => 'gestionnaire',
             'trial_ends_at' => now()->addDays(7),
         ]);
+        $user->forceFill(['tenant_id' => $user->id])->save();
 
         $token = $user->createToken('gestistock')->plainTextToken;
 
@@ -246,6 +247,7 @@ class AuthController extends Controller
                 'trial_ends_at'     => now()->addDays(7),
                 'email_verified_at' => now(),
             ]);
+            $user->forceFill(['tenant_id' => $user->id])->save();
         } else {
             $user->forceFill([
                 'google_id'         => $googleUser->getId(),

@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasTenant;
 
 class ProductWarehouse extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $table = 'product_warehouse';
 
@@ -16,6 +17,7 @@ class ProductWarehouse extends Model
         'warehouse_id',
         'location_id',
         'quantity',
+        'tenant_id',
     ];
 
     public function product()

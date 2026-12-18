@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasTenant;
 
 class Supplier extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
         'name',
@@ -17,6 +18,7 @@ class Supplier extends Model
         'address',
         'notes',
         'active',
+        'tenant_id',
     ];
 
     protected $casts = [

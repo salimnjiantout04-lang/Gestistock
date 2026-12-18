@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        User::updateOrCreate(
+        $admin = User::updateOrCreate(
             ['email' => $adminEmail],
             [
                 'name'     => env('ADMIN_NAME', 'Administrateur'),
@@ -32,5 +32,8 @@ class DatabaseSeeder extends Seeder
                 'role'     => 'admin',
             ]
         );
+        if (!$admin->tenant_id) {
+            $admin->forceFill(['tenant_id' => $admin->id])->save();
+        }
     }
 }

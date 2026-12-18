@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class WarehouseController extends Controller
 {
@@ -17,7 +18,7 @@ class WarehouseController extends Controller
     {
         $data = $request->validate([
             'name'         => 'required|string|max:255',
-            'code'         => 'required|string|max:50|unique:warehouses,code',
+            'code'         => ['required','string','max:50', Rule::unique('warehouses','code')->where(fn ($query) => $query->where('tenant_id', $request->user()->tenant_id))],
             'address'      => 'nullable|string',
             'manager_name' => 'nullable|string|max:255',
             'phone'        => 'nullable|string|max:50',
@@ -33,7 +34,7 @@ class WarehouseController extends Controller
     {
         $data = $request->validate([
             'name'         => 'required|string|max:255',
-            'code'         => 'required|string|max:50|unique:warehouses,code,' . $warehouse->id,
+            'code'         => ['required','string','max:50', Rule::unique('warehouses','code')->ignore($warehouse->id)->where(fn ($query) => $query->where('tenant_id', $request->user()->tenant_id))],
             'address'      => 'nullable|string',
             'manager_name' => 'nullable|string|max:255',
             'phone'        => 'nullable|string|max:50',

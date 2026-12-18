@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasTenant;
 
 class PurchaseOrderItem extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
         'purchase_order_id',
@@ -16,6 +17,7 @@ class PurchaseOrderItem extends Model
         'unit_price',
         'subtotal',
         'received_quantity',
+        'tenant_id',
     ];
 
     protected $casts = [
