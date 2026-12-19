@@ -14,9 +14,14 @@ return new class extends Migration
         });
 
         $firstUserId = DB::table('users')->orderBy('id')->value('id');
-        if ($firstUserId) {
-            DB::table('users')->whereNull('tenant_id')->update(['tenant_id' => $firstUserId]);
-        }
+
+        DB::table('users')
+            ->whereNull('tenant_id')
+            ->orderBy('id')
+            ->get(['id'])
+            ->each(function ($user) {
+                DB::table('users')->where('id', $user->id)->update(['tenant_id' => $user->id]);
+            });
 
         $tenantTables = [
             'categories',
