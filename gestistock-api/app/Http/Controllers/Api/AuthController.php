@@ -212,7 +212,11 @@ class AuthController extends Controller
     public function googleRedirect()
     {
         return response()->json([
-            'url' => Socialite::driver('google')->stateless()->redirect()->getTargetUrl(),
+            'url' => Socialite::driver('google')
+                ->stateless()
+                ->with(['prompt' => 'select_account'])
+                ->redirect()
+                ->getTargetUrl(),
         ]);
     }
 
